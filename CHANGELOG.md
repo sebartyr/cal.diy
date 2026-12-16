@@ -6,6 +6,42 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Upstream (Cal.com) tracks
 its own versioning under `v6.x`; the fork moves to `v7.x` to mark its independent line.
 
+## [8.6.3] — 2026-12-16
+
+Security release: patches published advisories in Next.js and in dependencies.
+The web app is affected by the Next.js ones, so upgrading is recommended.
+
+### Security
+
+- **`next` 16.5.2** for the web app, 15.5.31 for `apps/docs` and
+  `example-apps/credential-sync`: 5 high and 3 moderate advisories, including
+  a cross-site scripting flaw through `<Link>` targets and denials of service
+  on self-hosted servers. There is no 16.4.x backport (#186).
+- **`dompurify` 3.5.1** (`SAFE_FOR_TEMPLATES` bypasses),
+  **`http-proxy-middleware` 2.0.12** (`Upgrade` crash, request smuggling) and
+  **`ws` 7.5.15 / 8.23.2** (memory exhaustion) (#186).
+- **`tar` 8.1.8** (extraction escapes, denial of service), with `node-gyp`
+  13.2.0, and **`cross-spawn` 6.0.10 / 7.1.2** (command injection on
+  Windows) (#186).
+- **`css-what` 8.1.0**, `semver`, `terser`, `glob` 14 and `minimatch` 11 on
+  their patched versions (#186).
+
+### Changed
+
+- `sharp` 0.35.6, the version `next` 16.5.2 asks for, so that a single copy is
+  installed (#186).
+
+### Upgrade notes
+
+- `node-gyp` 13 needs Node.js 22.22.2+, 24.15+ or 26+. It only runs when a
+  native module has no prebuilt binary; Node.js 20 is not supported there.
+
+### Known issues
+
+- `trigger.dev` 4.7.4 still pulls `minimatch` 10.2.x; its upgrade (#181) waits
+  for its staging check.
+- `glob` 7.2.3, used by Jest 29, has a moderate advisory only fixed in glob 14.
+
 ## [8.6.2] — 2026-11-27
 
 Silences a react-i18next warning logged on every App Router page.
